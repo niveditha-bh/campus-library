@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: library-backend:v1
+          image: library-backend:v2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5001

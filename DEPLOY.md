@@ -122,3 +122,38 @@ Opened http://localhost:8080.
 Confirmed that the previously added book was still present after the database pod was deleted and recreated.
 
 
+## Part 7: Release v2 and Rollback
+
+### Build v2 image
+
+docker build -t library-backend:v2 ./backend
+
+### Update deployment
+
+kubectl apply -f k8s/backend.yaml
+
+### Rollout history before rollback
+
+Command: kubectl rollout history deployment/backend
+
+Output: deployment.apps/backend REVISION CHANGE-CAUSE 1 <none> 2 <none>
+
+### Rollback command
+
+kubectl rollout undo deployment/backend
+
+### Rollout status
+
+kubectl rollout status deployment/backend
+
+### Rollout history after rollback
+
+Command: kubectl rollout history deployment/backend
+
+Output: deployment.apps/backend REVISION CHANGE-CAUSE 2 <none> 3 <none>
+
+### Verification
+
+Confirmed Backend v2 appeared after upgrading.
+
+Confirmed Backend v1 appeared after rollback.
