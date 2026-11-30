@@ -87,3 +87,38 @@ db-79ccf885bf-kdq47         1/1     Running   0          9m36s   10.244.2.3   de
 frontend-74689c7596-nrpjt   1/1     Running   0          3m6s    10.244.1.3   desktop-worker    <none>           <none>
 frontend-74689c7596-w9wt4   1/1     Running   0          3m6s    10.244.2.5   desktop-worker2   <none>           <none>
 
+## Part 6: Persistence Proof
+
+### Delete database pod
+
+kubectl delete pod db-79ccf885bf-kdq47
+
+### Check replacement pod
+
+kubectl get pods
+
+## Part 6: Persistence Proof
+
+### Delete database pod
+
+kubectl delete pod db-79ccf885bf-kdq47
+
+### Check replacement pod
+
+kubectl get pods
+
+NAME                        READY   STATUS    RESTARTS   AGE
+backend-5f78c548b8-799w7    1/1     Running   0          11m
+backend-5f78c548b8-b6f44    1/1     Running   0          11m
+db-79ccf885bf-bz75j         1/1     Running   0          14s
+frontend-74689c7596-nrpjt   1/1     Running   0          10m
+frontend-74689c7596-w9wt4   1/1     Running   0          10m
+
+
+### Verify book persistence
+
+Opened http://localhost:8080.
+
+Confirmed that the previously added book was still present after the database pod was deleted and recreated.
+
+
