@@ -21,4 +21,69 @@ NAME              IMAGE                     COMMAND                  SERVICE    
 campus-backend    campus-library-backend    "docker-entrypoint.s…"   backend    2 minutes ago   Up 2 minutes             5001/tcp
 campus-db         postgres:17-alpine        "docker-entrypoint.s…"   db         2 minutes ago   Up 2 minutes (healthy)   5432/tcp
 campus-frontend   campus-library-frontend   "/docker-entrypoint.…"   frontend   2 minutes ago   Up 2 minutes             0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+## Part 4: Kubernetes Deployment
+
+### Create db-init ConfigMap
+
+Command:
+
+kubectl create configmap db-init --from-file=init.sql=db/init.sql
+
+Output:
+
+configmap/db-init created
+
+## Part 5: Kubernetes Deployment
+
+### Kubernetes Secret
+
+kubectl create secret generic db-secret \
+  --from-literal=DB_USER=librarian \
+  --from-literal=DB_PASSWORD='<password>'
+
+### ConfigMap
+
+kubectl apply -f k8s/app-config.yaml
+
+kubectl create configmap db-init --from-file=init.sql=db/init.sql
+
+### PVC
+
+kubectl apply -f k8s/db-pvc.yaml
+
+### Deployments
+
+kubectl apply -f k8s/
+
+### Pod output
+
+## Part 5: Kubernetes Deployment
+
+### Kubernetes Secret
+
+kubectl create secret generic db-secret \
+  --from-literal=DB_USER=librarian \
+  --from-literal=DB_PASSWORD='<password>'
+
+### ConfigMap
+
+kubectl apply -f k8s/app-config.yaml
+
+kubectl create configmap db-init --from-file=init.sql=db/init.sql
+
+### PVC
+
+kubectl apply -f k8s/db-pvc.yaml
+
+### Deployments
+
+kubectl apply -f k8s/
+
+### Pod output
+NAME                        READY   STATUS    RESTARTS   AGE     IP           NODE              NOMINATED NODE   READINESS GATES
+backend-5f78c548b8-799w7    1/1     Running   0          4m12s   10.244.1.2   desktop-worker    <none>           <none>
+backend-5f78c548b8-b6f44    1/1     Running   0          4m12s   10.244.2.4   desktop-worker2   <none>           <none>
+db-79ccf885bf-kdq47         1/1     Running   0          9m36s   10.244.2.3   desktop-worker2   <none>           <none>
+frontend-74689c7596-nrpjt   1/1     Running   0          3m6s    10.244.1.3   desktop-worker    <none>           <none>
+frontend-74689c7596-w9wt4   1/1     Running   0          3m6s    10.244.2.5   desktop-worker2   <none>           <none>
 
